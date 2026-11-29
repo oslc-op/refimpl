@@ -25,15 +25,15 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <version.lyo>7.0.0-SNAPSHOT</version.lyo>
-        <swagger-ui.version>5.32.8</swagger-ui.version>
+        <swagger-ui.version>5.35.1</swagger-ui.version>
         <servlet.port>8800</servlet.port>
         <application.contextpath>/</application.contextpath>
         <application.filename>server-rm</application.filename>
         
         <!-- Start of user code properties
     -->
-        <v.lucene>9.12.0</v.lucene>
-        <v.rest-assured>6.0.1</v.rest-assured>
+        <v.lucene>10.3.1</v.lucene>
+        <v.rest-assured>6.3.0</v.rest-assured>
     <!-- End of user code
         -->
     </properties>
@@ -69,7 +69,7 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-enforcer-plugin</artifactId>
-            <version>3.6.3</version>
+            <version>3.7.0</version>
             <executions>
               <execution>
                 <id>enforce-maven</id>
@@ -180,9 +180,14 @@
         <!-- General dependencies -->
         <dependency>
             <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
             <artifactId>slf4j-simple</artifactId>
             <scope>runtime</scope>
         </dependency>
+        
         <!-- Servlet dependencies -->
         <dependency>
             <groupId>jakarta.servlet</groupId>
@@ -252,6 +257,10 @@
             <artifactId>trs-server</artifactId>
         </dependency>
         <dependency>
+            <groupId>org.eclipse.lyo.server</groupId>
+            <artifactId>lyo-server-common</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.eclipse.lyo.clients</groupId>
             <artifactId>oslc-client</artifactId>
         </dependency>
@@ -271,7 +280,6 @@
         <dependency>
             <groupId>org.eclipse.lyo</groupId>
             <artifactId>oslc-domains</artifactId>
-            <version>7.0.0-SNAPSHOT</version>
         </dependency>
         
         <!-- Swagger dependencies -->
@@ -328,7 +336,7 @@
             <plugin>
               <groupId>org.apache.maven.plugins</groupId>
               <artifactId>maven-compiler-plugin</artifactId>
-              <version>3.15.0</version>
+              <version>3.16.0</version>
               <configuration>
                 <compilerArgument>
                   -Xlint:fallthrough,unchecked,removal,deprecation,dep-ann,varargs,overloads,serial,try,finally
@@ -338,24 +346,26 @@
             <plugin>
                 <groupId>org.eclipse.jetty.ee10</groupId>
                 <artifactId>jetty-ee10-maven-plugin</artifactId>
-                <version>12.0.16</version>
+                <version>12.1.15</version>
                 <configuration>
                   <webApp>
                     <contextPath>${application.contextpath}</contextPath>
                     <_initParams>
                         <org.eclipse.jetty.servlet.Default.useFileMappedBuffer>false</org.eclipse.jetty.servlet.Default.useFileMappedBuffer>
                     </_initParams>
+                  
                   </webApp>
                   <httpConnector>
                     <port>${servlet.port}</port>
                   </httpConnector>
                   <scan>5</scan>
+                  
                 </configuration>
             </plugin>
             <plugin>
                 <groupId>org.codehaus.cargo</groupId>
                 <artifactId>cargo-maven3-plugin</artifactId>
-                <version>1.10.26</version>
+                <version>1.10.30</version>
                 <configuration>
                     <!--This plugins supports the following containers-->
                     <container>
@@ -424,6 +434,7 @@
                             <targetPath>/swagger-ui/dist</targetPath>
                         </resource>
                     </webResources>
+                    
                 </configuration>
             </plugin>
             
