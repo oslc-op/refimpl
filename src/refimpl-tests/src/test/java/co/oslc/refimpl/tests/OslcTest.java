@@ -7,10 +7,11 @@ import org.testcontainers.containers.ComposeContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.utility.DockerImageName;
 
 import java.io.File;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -27,7 +28,7 @@ public class OslcTest {
     static final int QM_PORT = 8080;
     static final int AM_PORT = 8080;
 
-    public static ComposeContainer environment = new ComposeContainer(new File("src/test/resources/docker-compose.yml"))
+    public static ComposeContainer environment = new ComposeContainer(composeFiles())
             .withExposedService(RM_SVC, RM_PORT,
                     Wait.forLogMessage(".*Started oejs\\.Server@.*", 1)
                             .withStartupTimeout(Duration.ofSeconds(STARTUP_TIMEOUT)))
@@ -43,6 +44,19 @@ public class OslcTest {
 
     static {
         environment.start();
+    }
+
+    private static List<File> composeFiles() {
+        List<File> files = new ArrayList<>();
+        files.add(new File("src/test/resources/docker-compose.yml"));
+        boolean slim = Boolean.parseBoolean(System.getProperty(
+                "server.cm.slim",
+                System.getenv().getOrDefault("SERVER_CM_SLIM", "false")));
+        if (slim) {
+            files.add(new File("src/test/resources/docker-compose.slim.yml"));
+        }
+        System.out.println("Using compose files: " + files);
+        return files;
     }
 
     @ParameterizedTest

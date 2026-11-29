@@ -100,7 +100,7 @@ public class CredentialsFilter implements Filter {
             return false;
         }
 
-        String pathInfo = Optional.ofNullable(httpRequest.getPathInfo()).orElse("");
+        String pathInfo = httpRequest.getPathInfo();
 
         //'protectedResource' defines the basic set of requests that needs to be protected. 
         //You can override this defintion in the user protected code block below.
