@@ -20,6 +20,26 @@ gated behind the `acceptance` Maven profile.
 
 The `acceptance` profile (adds `refimpl-tests`) is **off by default**.
 
+### Packaging targets (`server-cm`)
+
+`server-cm` keeps `<packaging>war</packaging>` and shares `src/server-cm/src/main/webapp/`
+(`WEB-INF/web.xml`, JSPs, static assets, `oauth-webapp`, Swagger UI) across three builds:
+
+    # 1. Jetty WAR (default; uses server-cm/Dockerfile)
+    mvn -B clean package --file pom.xml -pl server-cm -am
+
+    # 2. Tomcat WAR (adds JSTL impl; uses server-cm/tomcat.Dockerfile)
+    mvn -B clean package --file pom.xml -pl server-cm -am -Pwith-jstl-impl
+
+    # 3. Single-JAR Embedded Jetty 12 (builds target/server-cm.jar + target/lib/; uses server-cm/slim.Dockerfile)
+    mvn -B clean package --file pom.xml -pl server-cm -am -Pembedded-jetty
+    java -jar server-cm/target/server-cm.jar
+
+To run Docker Compose or acceptance tests against the slim embedded-Jetty `server-cm` image:
+
+    docker compose -f docker-compose.yml -f docker-compose.slim.yml up --build
+    mvn -B clean verify --file pom.xml -Pacceptance -Dserver.cm.slim=true
+
 ## Tests
 
 ### Without Docker (default)

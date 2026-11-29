@@ -1,0 +1,5 @@
+services:
+  server-cm:
+    build:
+      context: ../../../../
+      dockerfile: server-cm/slim.Dockerfile
