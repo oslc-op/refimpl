@@ -97,6 +97,7 @@ import org.eclipse.lyo.oslc.domains.RdfsDomainConstants;
 import org.eclipse.lyo.oslc.domains.rm.Oslc_rmDomainConstants;
 import co.oslc.refimpl.cm.gen.services.Change_requestsService;
 import co.oslc.refimpl.cm.gen.services.WsChangeRequest;
+import org.eclipse.lyo.oslc4j.trs.server.service.TrackedResourceSetService;
 
 // Start of user code imports
 // End of user code
@@ -155,6 +156,8 @@ public class Application extends jakarta.ws.rs.core.Application {
             // Start of user code OAuthServiceClasses_notFound
             // End of user code
         }
+        // TRS Server resources
+        RESOURCE_CLASSES.add(TrackedResourceSetService.class);
         
         // Start of user code Custom Resource Classes
         RESOURCE_CLASSES.add(OslcCorsFilter.class);
