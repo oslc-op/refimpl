@@ -10,6 +10,8 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.io.File;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -26,31 +28,43 @@ public class OslcTest {
     static final int QM_PORT = 8080;
     static final int AM_PORT = 8080;
 
-    public static ComposeContainer environment = new ComposeContainer(new File("src/test/resources/docker-compose.yml"))
+    public static ComposeContainer environment = new ComposeContainer(composeFiles())
             .withExposedService(RM_SVC, RM_PORT,
-                    Wait.forLogMessage(".*main: Started oejs.Server@.*", 1)
+                    Wait.forLogMessage(".*Started oejs\\.Server@.*", 1)
                             .withStartupTimeout(Duration.ofSeconds(STARTUP_TIMEOUT)))
             .withExposedService(CM_SVC, CM_PORT,
-                    Wait.forLogMessage(".*main: Started oejs.Server@.*", 1)
+                    Wait.forLogMessage(".*Started oejs\\.Server@.*", 1)
                             .withStartupTimeout(Duration.ofSeconds(STARTUP_TIMEOUT)))
             .withExposedService(QM_SVC, QM_PORT,
-                    Wait.forLogMessage(".*main: Started oejs.Server@.*", 1)
+                    Wait.forLogMessage(".*Started oejs\\.Server@.*", 1)
                             .withStartupTimeout(Duration.ofSeconds(STARTUP_TIMEOUT)))
             .withExposedService(AM_SVC, AM_PORT,
-                    Wait.forLogMessage(".*main: Started oejs.Server@.*", 1)
-                            .withStartupTimeout(Duration.ofSeconds(STARTUP_TIMEOUT)))
-            .withLocalCompose(true);
+                    Wait.forLogMessage(".*Started oejs\\.Server@.*", 1)
+                            .withStartupTimeout(Duration.ofSeconds(STARTUP_TIMEOUT)));
 
     static {
         environment.start();
     }
 
+    private static List<File> composeFiles() {
+        List<File> files = new ArrayList<>();
+        files.add(new File("src/test/resources/docker-compose.yml"));
+        boolean slim = Boolean.parseBoolean(System.getProperty(
+                "server.cm.slim",
+                System.getenv().getOrDefault("SERVER_CM_SLIM", "false")));
+        if (slim) {
+            files.add(new File("src/test/resources/docker-compose.slim.yml"));
+        }
+        System.out.println("Using compose files: " + files);
+        return files;
+    }
+
     @ParameterizedTest
     @CsvSource({
-        RM_SVC + ", " + RM_PORT,
-        CM_SVC + ", " + CM_PORT,
-        QM_SVC + ", " + QM_PORT,
-        AM_SVC + ", " + AM_PORT
+            RM_SVC + ", " + RM_PORT,
+            CM_SVC + ", " + CM_PORT,
+            QM_SVC + ", " + QM_PORT,
+            AM_SVC + ", " + AM_PORT
     })
     void rootservicesDataTableTest(String svc, int port) {
         assertEquals(200, testRootServices(svc, port));
