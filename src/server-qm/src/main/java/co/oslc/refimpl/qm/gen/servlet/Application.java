@@ -109,6 +109,7 @@ import co.oslc.refimpl.qm.gen.services.WsPlans;
 import co.oslc.refimpl.qm.gen.services.WsScripts;
 import co.oslc.refimpl.qm.gen.services.WsResults;
 import co.oslc.refimpl.qm.gen.services.WsExecRecords;
+import org.eclipse.lyo.oslc4j.trs.server.service.TrackedResourceSetService;
 
 // Start of user code imports
 // End of user code
@@ -175,6 +176,8 @@ public class Application extends jakarta.ws.rs.core.Application {
             // Start of user code OAuthServiceClasses_notFound
             // End of user code
         }
+        // TRS Server resources
+        RESOURCE_CLASSES.add(TrackedResourceSetService.class);
         
         // Start of user code Custom Resource Classes
         // End of user code
