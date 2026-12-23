@@ -21,11 +21,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class SwaggerTest extends OslcTest {
 
     static final Map<String, Integer> fixedPorts = Map.of(
-        RM_SVC, 8800,
-        CM_SVC, 8801,
-        QM_SVC, 8802,
-        AM_SVC, 8803
-    );
+            RM_SVC, 8800,
+            CM_SVC, 8801,
+            QM_SVC, 8802,
+            AM_SVC, 8803);
 
     static Playwright playwright;
     static Browser browser;
@@ -43,9 +42,11 @@ public class SwaggerTest extends OslcTest {
     @AfterAll
     static void cleanupSpec() {
         System.out.println("Closing browser...");
-        if (browser != null) browser.close();
+        if (browser != null)
+            browser.close();
         System.out.println("Closing Playwright...");
-        if (playwright != null) playwright.close();
+        if (playwright != null)
+            playwright.close();
     }
 
     void waitForService(String url) {
@@ -83,10 +84,10 @@ public class SwaggerTest extends OslcTest {
 
     @ParameterizedTest
     @CsvSource({
-        RM_SVC,
-        CM_SVC,
-        QM_SVC,
-        AM_SVC
+            RM_SVC,
+            CM_SVC,
+            QM_SVC,
+            AM_SVC
     })
     void swaggerUiShouldBeAccessible(String svc) {
         var serviceHost = "localhost";
@@ -100,7 +101,7 @@ public class SwaggerTest extends OslcTest {
         var authHeader = "Basic " + Base64.getEncoder().encodeToString("admin:admin".getBytes());
         try (var context = browser.newContext(new Browser.NewContextOptions()
                 .setExtraHTTPHeaders(Map.of("Authorization", authHeader)));
-             var page = context.newPage()) {
+                var page = context.newPage()) {
 
             // Debugging: Log console messages (WARN+) and network errors
             page.onConsoleMessage(msg -> {
@@ -113,7 +114,8 @@ public class SwaggerTest extends OslcTest {
             });
             page.onResponse(response -> {
                 if (response.status() >= 400) {
-                    System.out.println("Network Error: " + response.url() + " returned " + response.status() + " " + response.statusText());
+                    System.out.println("Network Error: " + response.url() + " returned " + response.status() + " "
+                            + response.statusText());
                 }
             });
 
@@ -140,7 +142,10 @@ public class SwaggerTest extends OslcTest {
             // /serviceProviders/{serviceProviderId}/service2/requirementCollections/selector
             // This is only for RM.
             if (RM_SVC.equals(svc)) {
-                page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("GET /serviceProviders/{serviceProviderId}/service2/requirementCollections/selector")).first().waitFor();
+                page.getByRole(AriaRole.BUTTON,
+                        new Page.GetByRoleOptions().setName(
+                                "GET /serviceProviders/{serviceProviderId}/service2/requirementCollections/selector"))
+                        .first().waitFor();
             }
 
             assertEquals("Swagger UI", title);
