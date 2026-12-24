@@ -22,33 +22,32 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
          pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <!-- Latest compiled and minified CSS -->
     <title>Adaptor home</title>
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@anyblades/blades@3/css/blades.min.css">
   <link href="<c:url value="/static/css/adaptor.css"/>" rel="stylesheet">
 </head>
 <body>
-<div class="container">
-    <div class="jumbotron">
-        <h1 class="display-3"><%= application.getServletContextName() %></h1>
-        <p class="lead">This is a homepage of the <em>RM</em> that was generated using
+<main class="container">
+    <article>
+        <header>
+            <h1><%= application.getServletContextName() %></h1>
+            <p>This is a homepage of the <em>RM</em> that was generated using
             Eclipse Lyo Toolchain Designer.</p>
-        <hr class="my-4">
-        <p class="lead">
-            <a class="btn btn-primary btn-lg" href="<%= UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catalog/singleton").build() %>" role="button">Service Provider
+        </header>
+        <p>
+            <a href="<%= UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catalog/singleton").build() %>" role="button">Service Provider
                 Catalog</a>
         </p>
-        <p>Start from the Service Provider Catalog, to navigate your adaptor's services and resources, using the available Query capabilities, Selection and Creation Dialogs. 
+        <p>Start from the Service Provider Catalog, to navigate your adaptor's services and resources, using the available Query capabilities, Selection and Creation Dialogs.
             Note that these are end-user HTML pages, which is very useful for debugging your adaptor.</p>
-        <p class="lead">
-            <a class="btn btn-primary btn-lg" href="<c:url value="/swagger-ui/index.jsp"/>" role="button">Interactive Swagger UI</a>
+        <p>
+            <a href="<c:url value="/swagger-ui/index.jsp"/>" role="button" class="secondary">Interactive Swagger UI</a>
         </p>
         <p>Use Swagger UI To interact with the adaptor services dedicated for RDF.
         </p>
@@ -57,7 +56,7 @@
                  Editor</a> to generate client SDK code for a number of languages and platforms.
         </p>
         <p>The OSLC Root Services document is available at <code><%= UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/rootservices").build() %></code></p>
-    </div>
-</div>
+    </article>
+</main>
 </body>
 </html>

@@ -61,14 +61,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title><c:out value="<%= aTestResult.toString() %>"/></title>
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@anyblades/blades@3/css/blades.min.css">
   <link href="<c:url value="/static/css/adaptor.css"/>" rel="stylesheet">
 
   <script src="<c:url value="/static/js/ui-preview-helper.js"/>"></script>
@@ -80,31 +77,30 @@
 </head>
 
 <body>
-<!-- Fixed navbar -->
-  <nav class="navbar navbar-expand-lg sticky-top navbar-light bg-light">
-    <div class="container">
-      <a class="navbar-brand" href="<c:url value="/"/>"><%= application.getServletContextName() %></a>
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link" href="<c:url value="<%= catalogUrl %>"/>">Service Provider Catalog</a></li>
-        <li class="nav-item"><a class="nav-link" href="<c:url value="/swagger-ui/index.jsp"/>">Swagger UI</a></li>
-      </ul>
-    </div>
+  <nav class="container">
+    <ul>
+      <li><a href="<c:url value="/"/>" class="contrast"><strong><%= application.getServletContextName() %></strong></a></li>
+    </ul>
+    <ul>
+      <li><a href="<c:url value="<%= catalogUrl %>"/>">Service Provider Catalog</a></li>
+      <li><a href="<c:url value="/swagger-ui/index.jsp"/>">Swagger UI</a></li>
+    </ul>
   </nav>
 <!-- Begin page content -->
-<div class="container">
-    <div class="page-header">
+<main class="container">
+    <header>
         <h1>TestResult: <c:out value="<%= aTestResult.toString() %>"/></h1>
         <%
         URI shapeUri = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path(OslcConstants.PATH_RESOURCE_SHAPES).path(Oslc_qmDomainConstants.TESTRESULT_PATH).build();
-        Collection<URI> types = aTestResult.getTypes();   
+        Collection<URI> types = aTestResult.getTypes();
         %>
-        <p class="lead">Resource URI:&nbsp;
+        <p>Resource URI:&nbsp;
         <jsp:include page="/co/oslc/refimpl/qm/gen/testresulttohtml.jsp"></jsp:include>
         </p>
-        <p class="lead">Shape:&nbsp;
+        <p>Shape:&nbsp;
         <a href="<c:out value="<%=shapeUri%>"/>"><c:out value="<%=shapeUri%>"/></a>
         </p>
-        <p class="lead">rdf:type(s):</p>
+        <p>rdf:type(s):</p>
         <ul>
         <%for (URI type : aTestResult.getTypes()) {%>
         <% if (isSafeHref(type)) { %>
@@ -114,18 +110,18 @@
         <% } %>
         <%}%>
         </ul>
-    </div>
+    </header>
         <h2>Properties</h2>
         <div>
           <% Method method = null; %>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getCreated"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Timestamp of resource creation"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Timestamp of resource creation"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if (aTestResult.getCreated() == null) {
                 out.write("<em>null</em>");
@@ -139,14 +135,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getIdentifier"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="A unique identifier for a resource. Typically read-only and assigned by the service provider when a resource is created. Not typically intended for end-user display."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="A unique identifier for a resource. Typically read-only and assigned by the service provider when a resource is created. Not typically intended for end-user display."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if (aTestResult.getIdentifier() == null) {
                 out.write("<em>null</em>");
@@ -160,14 +156,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getModified"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Timestamp of latest resource modification"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Timestamp of latest resource modification"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if (aTestResult.getModified() == null) {
                 out.write("<em>null</em>");
@@ -181,14 +177,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getInstanceShape"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="The URI of a Resource Shape that describes the possible properties, occurrence, value types, allowed values and labels. This shape information is useful in displaying the subject resource as well as guiding clients in performing modifications. Instance shapes may be specific to the authenticated user associated with the request that retrieved the resource, the current state of the resource and other factors and thus should not be cached."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="The URI of a Resource Shape that describes the possible properties, occurrence, value types, allowed values and labels. This shape information is useful in displaying the subject resource as well as guiding clients in performing modifications. Instance shapes may be specific to the authenticated user associated with the request that retrieved the resource, the current state of the resource and other factors and thus should not be cached."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <ul>
             <%
             for(Link next : aTestResult.getInstanceShape()) {
@@ -213,14 +209,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getTitle"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Title of the resource represented as rich text in XHTML content. SHOULD include only content that is valid inside an XHTML <span> element."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Title of the resource represented as rich text in XHTML content. SHOULD include only content that is valid inside an XHTML <span> element."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if (aTestResult.getTitle() == null) {
                 out.write("<em>null</em>");
@@ -234,14 +230,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getType"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="The resource type URIs"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="The resource type URIs"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <ul>
             <%
             for(Link next : aTestResult.getType()) {
@@ -266,14 +262,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getServiceProvider"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="A link to the resource's OSLC Service Provider. There may be cases when the subject resource is available from a service provider that implements multiple domain specifications, which could result in multiple values for this property."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="A link to the resource's OSLC Service Provider. There may be cases when the subject resource is available from a service provider that implements multiple domain specifications, which could result in multiple values for this property."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <ul>
             <%
             for(Link next : aTestResult.getServiceProvider()) {
@@ -298,14 +294,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getStatus"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Used to indicate the state of the Test Result based on values defined by the service provider. Most often a read-only property."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Used to indicate the state of the Test Result based on values defined by the service provider. Most often a read-only property."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if (aTestResult.getStatus() == null) {
                 out.write("<em>null</em>");
@@ -319,14 +315,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getAffectedByChangeRequest"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Change request that affects the Test Result. It is likely that the target resource will be an oslc_cm:ChangeRequest but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Change request that affects the Test Result. It is likely that the target resource will be an oslc_cm:ChangeRequest but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <ul>
             <%
             for(Link next : aTestResult.getAffectedByChangeRequest()) {
@@ -348,14 +344,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getExecutesTestScript"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Test Script executed to produce the Test Result. It is likely that the target resource will be an oslc_qm:TestScript but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Test Script executed to produce the Test Result. It is likely that the target resource will be an oslc_qm:TestScript but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if ((aTestResult.getExecutesTestScript() == null) || (aTestResult.getExecutesTestScript().getValue() == null)) {
                 out.write("<em>null</em>");
@@ -371,14 +367,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getProducedByTestExecutionRecord"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Test Execution Record that the Test Result was produced by. It is likely that the target resource will be an oslc_qm:TestExecutionRecord but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Test Execution Record that the Test Result was produced by. It is likely that the target resource will be an oslc_qm:TestExecutionRecord but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if ((aTestResult.getProducedByTestExecutionRecord() == null) || (aTestResult.getProducedByTestExecutionRecord().getValue() == null)) {
                 out.write("<em>null</em>");
@@ -394,14 +390,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getReportsOnTestCase"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Test Case that the Test Result reports on. It is likely that the target resource will be an oslc_qm:TestCase but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Test Case that the Test Result reports on. It is likely that the target resource will be an oslc_qm:TestCase but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if ((aTestResult.getReportsOnTestCase() == null) || (aTestResult.getReportsOnTestCase().getValue() == null)) {
                 out.write("<em>null</em>");
@@ -417,14 +413,14 @@
             
             </dd>
           </dl>
-          <dl class="row">
+          <dl>
             <% method = TestResult.class.getMethod("getReportsOnTestPlan"); %>
             <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
-            <dt class="col-sm-2 text-end"><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Test Plan that the Test Execution Record reports on. It is likely that the target resource will be an oslc_qm:TestPlan but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
+            <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Test Plan that the Test Execution Record reports on. It is likely that the target resource will be an oslc_qm:TestPlan but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
             <% } else { %>
-            <dt class="col-sm-2 text-end"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
+            <dt><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></dt>
             <% } %>
-            <dd class="col-sm-9">
+            <dd>
             <%
             if ((aTestResult.getReportsOnTestPlan() == null) || (aTestResult.getReportsOnTestPlan().getValue() == null)) {
                 out.write("<em>null</em>");
@@ -448,19 +444,19 @@
             <h3>Extended Properties</h3>
             <div>
             <%
-            for (Map.Entry<QName, Object> entry : extendedProperties.entrySet()) 
+            for (Map.Entry<QName, Object> entry : extendedProperties.entrySet())
             {
                 QName key = entry.getKey();
                 Object value = entry.getValue();
                 String extendedPropertyUri = key.getNamespaceURI() + key.getLocalPart();
             %>
-            <dl class="row">
+            <dl>
                 <% if (isSafeHref(extendedPropertyUri)) { %>
-                <dt class="col-sm-2 text-end"><a href="<c:out value="<%=extendedPropertyUri%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="<c:out value="<%=key.getLocalPart()%>"/>"><c:out value="<%=key.getLocalPart()%>"/></a></dt>
+                <dt><a href="<c:out value="<%=extendedPropertyUri%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="<c:out value="<%=key.getLocalPart()%>"/>"><c:out value="<%=key.getLocalPart()%>"/></a></dt>
                 <% } else { %>
-                <dt class="col-sm-2 text-end"><c:out value="<%=key.getLocalPart()%>"/></dt>
+                <dt><c:out value="<%=key.getLocalPart()%>"/></dt>
                 <% } %>
-                <dd class="col-sm-9"><c:out value="<%= value %>"/></dd>
+                <dd><c:out value="<%= value %>"/></dd>
             </dl>
             <%
             }
@@ -469,13 +465,11 @@
         <%
         }
         %>
-</div>
-  <footer class="footer">
-    <div class="container">
-      <p class="text-muted">
+</main>
+  <footer>
+      <small>
         OSLC Adaptor was generated using <a href="http://eclipse.org/lyo">Eclipse Lyo</a>.
-      </p>
-    </div>
+      </small>
   </footer>
 </body>
 </html>

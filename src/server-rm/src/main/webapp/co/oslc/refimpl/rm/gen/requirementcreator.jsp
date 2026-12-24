@@ -31,213 +31,110 @@
   String serviceProviderId = (String) request.getAttribute("serviceProviderId");
 %>
 
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
     <title>RequirementCD</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@anyblades/blades@3/css/blades.min.css">
     <script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.0" integrity="sha384-BvJpBiO8Kh31EqtJe5DRIeWrHWnCGkwytKs9NKFi86Hhw96dEqdEMzZDeK9iEGTc" crossorigin="anonymous"></script>
   </head>
-  <body style="padding: 10px;">
-    <div id="bugzilla-body">
-    <form id="Create" method="POST" action="<%= creatorUri %>" class="enter_bug_form"
+  <body>
+    <main class="container">
+    <form id="Create" method="POST" action="<%= creatorUri %>"
           hx-post="<%= creatorUri %>" hx-swap="none"
           hx-on::after:request="if (ctx.response.status === 201) window.parent.postMessage('oslc-response:' + ctx.text, '*')">
-        <table style="clear: both;">
-          <tr>
-            <td>
-            <label for="title">title: </LABEL>
-            <%
-            out.write("<input name=\"title\" type=\"text\" style=\"width: 400px\" id=\"title\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="description">description: </LABEL>
-            <%
-            out.write("<input name=\"description\" type=\"text\" style=\"width: 400px\" id=\"description\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="identifier">identifier: </LABEL>
-            <%
-            out.write("<input name=\"identifier\" type=\"text\" style=\"width: 400px\" id=\"identifier\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="shortTitle">shortTitle: </LABEL>
-            <%
-            out.write("<input name=\"shortTitle\" type=\"text\" style=\"width: 400px\" id=\"shortTitle\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="subject">subject: </LABEL>
-            <%
-            out.write("<input name=\"subject\" type=\"text\" style=\"width: 400px\" id=\"subject\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="creator">creator: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="contributor">contributor: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="created">created: </LABEL>
-            <%
-            out.write("<input name=\"created\" type=\"text\" style=\"width: 400px\" id=\"created\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="modified">modified: </LABEL>
-            <%
-            out.write("<input name=\"modified\" type=\"text\" style=\"width: 400px\" id=\"modified\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="serviceProvider">serviceProvider: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="instanceShape">instanceShape: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="elaboratedBy">elaboratedBy: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="elaborates">elaborates: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="specifiedBy">specifiedBy: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="specifies">specifies: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="affectedBy">affectedBy: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="trackedBy">trackedBy: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="implementedBy">implementedBy: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="validatedBy">validatedBy: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="satisfiedBy">satisfiedBy: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="satisfies">satisfies: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="decomposedBy">decomposedBy: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="decomposes">decomposes: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="constrainedBy">constrainedBy: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="constrains">constrains: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>
-              <input type="submit" value="Submit">
-              <input type="reset">
-            </td>
-          </tr>
-        </table>
-        <div style="width: 500px;">
+        <label for="title">title: </LABEL>
+        <%
+        out.write("<input name=\"title\" type=\"text\" style=\"width: 400px\" id=\"title\" >");
+        %>
+        <label for="description">description: </LABEL>
+        <%
+        out.write("<input name=\"description\" type=\"text\" style=\"width: 400px\" id=\"description\" >");
+        %>
+        <label for="identifier">identifier: </LABEL>
+        <%
+        out.write("<input name=\"identifier\" type=\"text\" style=\"width: 400px\" id=\"identifier\" >");
+        %>
+        <label for="shortTitle">shortTitle: </LABEL>
+        <%
+        out.write("<input name=\"shortTitle\" type=\"text\" style=\"width: 400px\" id=\"shortTitle\" >");
+        %>
+        <label for="subject">subject: </LABEL>
+        <%
+        out.write("<input name=\"subject\" type=\"text\" style=\"width: 400px\" id=\"subject\" >");
+        %>
+        <label for="creator">creator: </LABEL>
+        <%
+        %>
+        <label for="contributor">contributor: </LABEL>
+        <%
+        %>
+        <label for="created">created: </LABEL>
+        <%
+        out.write("<input name=\"created\" type=\"text\" style=\"width: 400px\" id=\"created\" >");
+        %>
+        <label for="modified">modified: </LABEL>
+        <%
+        out.write("<input name=\"modified\" type=\"text\" style=\"width: 400px\" id=\"modified\" >");
+        %>
+        <label for="serviceProvider">serviceProvider: </LABEL>
+        <%
+        %>
+        <label for="instanceShape">instanceShape: </LABEL>
+        <%
+        %>
+        <label for="elaboratedBy">elaboratedBy: </LABEL>
+        <%
+        %>
+        <label for="elaborates">elaborates: </LABEL>
+        <%
+        %>
+        <label for="specifiedBy">specifiedBy: </LABEL>
+        <%
+        %>
+        <label for="specifies">specifies: </LABEL>
+        <%
+        %>
+        <label for="affectedBy">affectedBy: </LABEL>
+        <%
+        %>
+        <label for="trackedBy">trackedBy: </LABEL>
+        <%
+        %>
+        <label for="implementedBy">implementedBy: </LABEL>
+        <%
+        %>
+        <label for="validatedBy">validatedBy: </LABEL>
+        <%
+        %>
+        <label for="satisfiedBy">satisfiedBy: </LABEL>
+        <%
+        %>
+        <label for="satisfies">satisfies: </LABEL>
+        <%
+        %>
+        <label for="decomposedBy">decomposedBy: </LABEL>
+        <%
+        %>
+        <label for="decomposes">decomposes: </LABEL>
+        <%
+        %>
+        <label for="constrainedBy">constrainedBy: </LABEL>
+        <%
+        %>
+        <label for="constrains">constrains: </LABEL>
+        <%
+        %>
+        <div class="grid">
+          <div></div>
+          <div>
+            <input type="submit" value="Submit">
+            <input type="reset" class="secondary">
+          </div>
         </div>
       </form>
-
-      <div style="clear: both;"></div>
-    </div>
+    </main>
   </body>
 </html>
