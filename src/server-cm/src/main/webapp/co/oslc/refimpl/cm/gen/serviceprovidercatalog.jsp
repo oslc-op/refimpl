@@ -31,46 +31,42 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Service Provider Catalog - CM OSLC Adapter</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@anyblades/blades@3/css/blades.min.css">
     <link href="<c:url value="/static/css/adaptor.css"/>" rel="stylesheet">
   </head>
   <body>
-  <nav class="navbar navbar-expand-lg sticky-top navbar-light bg-light">
-    <div class="container">
-      <a class="navbar-brand" href="<c:url value="/"/>"><%= application.getServletContextName() %></a>
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link" href="<c:url value="<%= catalogUrl %>"/>">Service Provider Catalog</a></li>
-        <li class="nav-item"><a class="nav-link" href="<c:url value="/swagger-ui/index.jsp"/>">Swagger UI</a></li>
-      </ul>
-    </div>
+  <nav class="container">
+    <ul>
+      <li><a href="<c:url value="/"/>" class="contrast"><strong><%= application.getServletContextName() %></strong></a></li>
+    </ul>
+    <ul>
+      <li><a href="<c:url value="<%= catalogUrl %>"/>">Service Provider Catalog</a></li>
+      <li><a href="<c:url value="/swagger-ui/index.jsp"/>">Swagger UI</a></li>
+    </ul>
   </nav>
 
-  <div class="container">
-    <div class="page-header">
+  <main class="container">
+    <header>
       <h1>CM Service Provider Catalogue</h1>
-    </div>
+    </header>
 
   	<h2>Service Providers</h2>
     <% if (catalog.getServiceProviders().length == 0) {%>
-        <div class="alert alert-primary" role="alert">
-            <h4 class="alert-heading">No Service Providers defined for this server!</h4>
-            <hr>
+        <article>
+            <h4>No Service Providers defined for this server!</h4>
             <p>
                 Modify the method <code>getServiceProviderInfos()</code>
                 in the class <code>co.oslc.refimpl.cm.gen.RestDelegate</code>, to return the expected set of Service Provider resources.
             </p>
-        </div>
+        </article>
     <% } %>
     <% for (ServiceProvider s : catalog.getServiceProviders()) { %>
-      <div>
-      <p class="lead">
+      <article>
+      <p>
       <a href=" <%= s.getAbout() %>">
         <%= s.getTitle() %>
       </a>
@@ -79,15 +75,13 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
         <small><%= s.getDescription() %></small>
       </em>
       </p>
-      </div>
+      </article>
     <% } %>
-  </div>
-  <footer class="footer">
-    <div class="container">
-      <p class="text-muted">
+  </main>
+  <footer>
+      <small>
         OSLC Adaptor was generated using <a href="http://eclipse.org/lyo">Eclipse Lyo</a>.
-      </p>
-    </div>
+      </small>
   </footer>
 </body>
 </html>

@@ -39,32 +39,29 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= serviceProvider.getTitle() %></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@anyblades/blades@3/css/blades.min.css">
     <link href="<c:url value="/static/css/adaptor.css"/>" rel="stylesheet">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg sticky-top navbar-light bg-light">
-    <div class="container">
-      <a class="navbar-brand" href="<c:url value="/"/>"><%= application.getServletContextName() %></a>
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link" href="<c:url value="<%= catalogUrl %>"/>">Service Provider Catalog</a></li>
-        <li class="nav-item"><a class="nav-link" href="<c:url value="/swagger-ui/index.jsp"/>">Swagger UI</a></li>
-      </ul>
-    </div>
+  <nav class="container">
+    <ul>
+      <li><a href="<c:url value="/"/>" class="contrast"><strong><%= application.getServletContextName() %></strong></a></li>
+    </ul>
+    <ul>
+      <li><a href="<c:url value="<%= catalogUrl %>"/>">Service Provider Catalog</a></li>
+      <li><a href="<c:url value="/swagger-ui/index.jsp"/>">Swagger UI</a></li>
+    </ul>
   </nav>
 
-  <div class="container">
-    <div class="page-header">
+  <main class="container">
+    <header>
       <h1><%= serviceProvider.getTitle() %></h1>
       <p><%= serviceProvider.getDescription() %></p>
 
 
-    </div>
+    </header>
     <%!
     String listResourceTypes(URI[] resourceTypes) {
         List<String> rs = new ArrayList<String>();
@@ -77,14 +74,13 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
     }         
     %>
     <% if (services.length == 0) {%>
-        <div class="alert alert-primary" role="alert">
-            <h4 class="alert-heading">No OSLC Services Defined for this Service Provider!</h4>
-            <hr>
+        <article>
+            <h4>No OSLC Services Defined for this Service Provider!</h4>
             <p>
-                Define some OSLC services for your Service Provider in your model. 
+                Define some OSLC services for your Service Provider in your model.
                 Then re-generate to obtain access to these services.
             </p>
-        </div>
+        </article>
     <% } %>
     <%for (int serviceIndex = 0; serviceIndex < services.length; serviceIndex++) {%>
     <% 
@@ -95,7 +91,7 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
     QueryCapability[] queryCapabilities= services[serviceIndex].getQueryCapabilities();
     %>
     <h2>OSLC Service for Domain: <a href="<%=domain%>"><%=domain%></a></h2>
-    <div class="container">
+    <section>
     <h3>Sample Clients</h3>
     <p>Use the code behind these sample pages (html, javascript) to build your own interactions with OSLC Delegated UIs.</p>
     <%
@@ -110,12 +106,11 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
     %>
     <p><a href="<%=request.getContextPath()%>/co/oslc/refimpl/cm/gen/creationdialogsampleclient.jsp?creationUri=<%= URLEncoder.encode(creationDialog.toString(), "UTF-8") %>">Sample Creation Dialog Client</a> For {<%= listResourceTypes(creationDialogs[creationDialogIndex].getResourceTypes()) %>}</p>
     <%}%>
-    </div>
+    </section>
 
-    <div class="container">
+    <section>
     <h3>OSLC Capabilities</h3>
     <% if(selectionDialogs.length > 0) {%>
-    <div class="container">
     <h4>Resource Selector Dialogs</h4>
     <%
         for (int selectionDialogIndex = 0; selectionDialogIndex < selectionDialogs.length; selectionDialogIndex++) {
@@ -123,10 +118,8 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
     %>
     <p><a href="<%= selectionDialog %>">Selection Dialog</a> For {<%= listResourceTypes(selectionDialogs[selectionDialogIndex].getResourceTypes()) %>}</p>
     <%}%>
-    </div>
     <%}%>
     <% if(creationDialogs.length > 0) {%>
-    <div class="container">
     <h4>Resource Creator Dialogs</h4>
     <%
         for (int creationDialogIndex = 0; creationDialogIndex < creationDialogs.length; creationDialogIndex++) {
@@ -134,10 +127,8 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
     %>
     <p><a href="<%= creationDialog %>">Creation Dialog</a> For {<%= listResourceTypes(creationDialogs[creationDialogIndex].getResourceTypes()) %>}</p>
     <%}%>
-    </div>
     <%}%>
     <% if(creationFactories.length > 0) {%>
-    <div class="container">
     <h4>Resource Creation Factories</h4>
     <%
         for (int creationFactoryIndex = 0; creationFactoryIndex < creationFactories.length; creationFactoryIndex++) {
@@ -145,10 +136,8 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
     %>
     <p><a href="<%= creationFactory %>">Creation Factory</a> For {<%= listResourceTypes(creationFactories[creationFactoryIndex].getResourceTypes()) %>}</p>
     <%}%>
-    </div>
     <%}%>
     <% if(queryCapabilities.length > 0) {%>
-    <div class="container">
     <h4>Resource Query Capabilities</h4>
     <%
         for (int queryCapabilityIndex = 0; queryCapabilityIndex < queryCapabilities.length; queryCapabilityIndex++) {
@@ -157,10 +146,8 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
     %>
     <p><a href="<%= queryCapability %>">Query Capability</a> For {<%= listResourceTypes(queryCapabilities[queryCapabilityIndex].getResourceTypes()) %>}</p>
     <%}%>
-    </div>
     <%}%>
     <% if(creationFactories.length > 0) {%>
-    <div class="container">
     <h4>Creation Resource Shapes</h4>
     <%
         for (int creationFactoryIndex = 0; creationFactoryIndex < creationFactories.length; creationFactoryIndex++) {
@@ -169,10 +156,8 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
     %>
     <p><a href="<%= creationShape %>"><%= creationShape %></a></p>
     <%}%>
-    </div>
     <%}%>
     <% if(queryCapabilities.length > 0) {%>
-    <div class="container">
     <h4>Query Resource Shapes</h4>
     <%
         for (int queryCapabilityIndex = 0; queryCapabilityIndex < queryCapabilities.length; queryCapabilityIndex++) {
@@ -180,21 +165,18 @@ String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catal
     %>
     <p><a href="<%= queryShape %>"><%= queryShape %></a></p>
     <%}%>
-    </div>
     <%}%>
+    </section>
 
     <c:if test="<%=serviceIndex + 1 < services.length%>">
       <hr>
     </c:if>
-    </div>
     <%}%>
-  </div>
-  <footer class="footer">
-    <div class="container">
-      <p class="text-muted">
+  </main>
+  <footer>
+      <small>
         OSLC Adaptor was generated using <a href="http://eclipse.org/lyo">Eclipse Lyo</a>.
-      </p>
-    </div>
+      </small>
   </footer>
 </body>
 </html>

@@ -61,21 +61,19 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><c:out value="<%= aResource.toString() %>"/></title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@anyblades/blades@3/css/blades.min.css">
     <link href="<c:url value="/static/css/adaptor.css"/>" rel="stylesheet">
 </head>
 
 <body>
 
 <!-- Begin page content -->
-<div>
+<main class="container">
     <% Method method = null; %>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getContributor"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Contributor or contributors to the resource. It is likely that the target resource will be a foaf:Person but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -104,7 +102,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getCreated"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Timestamp of resource creation"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -125,7 +123,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getCreator"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Creator or creators of the resource. It is likely that the target resource will be a foaf:Person but that is not necessarily the case."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -154,7 +152,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getDescription"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Descriptive text about resource represented as rich text in XHTML content. SHOULD include only content that is valid and suitable inside an XHTML <div> element."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -175,7 +173,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getIdentifier"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="A unique identifier for a resource. Typically read-only and assigned by the service provider when a resource is created. Not typically intended for end-user display."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -196,7 +194,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getModified"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Timestamp of latest resource modification"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -217,7 +215,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getSource"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="This property is intended to be used with non-literal values. The described resource may be derived from the related resource in whole or in part. Best practice is to identify the related resource by means of a URI or a string conforming to a formal identification system."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -238,7 +236,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getTitle"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Title of the resource represented as rich text in XHTML content. SHOULD include only content that is valid inside an XHTML <span> element."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -259,7 +257,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getType"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Recommended practice is to use a controlled vocabulary such as the DCMI Type Vocabulary [DCMI-TYPE]. To describe the file format, physical medium, or dimensions of the resource, use the property Format."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -280,7 +278,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getInstanceShape"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="The URI of a Resource Shape that describes the possible properties, occurrence, value types, allowed values and labels. This shape information is useful in displaying the subject resource as well as guiding clients in performing modifications. Instance shapes may be specific to the authenticated user associated with the request that retrieved the resource, the current state of the resource and other factors and thus should not be cached."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -312,7 +310,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getServiceProvider"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="A link to the resource's OSLC Service Provider. There may be cases when the subject resource is available from a service provider that implements multiple domain specifications, which could result in multiple values for this property."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -344,7 +342,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getShortTitle"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="Shorter form of dcterms:title for the resource represented as rich text in XHTML content. SHOULD include only content that is valid inside an XHTML <span> element."><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -365,7 +363,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getExternal"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="external"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -397,7 +395,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getTrace"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="trace"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -429,7 +427,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getRefine"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="refine"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -461,7 +459,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getDerives"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="derives"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -493,7 +491,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getElaborates"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="elaborates"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -525,7 +523,7 @@
         
         </dd>
     </dl>
-    <dl class="dl-horizontal">
+    <dl>
         <% method = Resource.class.getMethod("getSatisfy"); %>
         <% if (isSafeHref(method.getAnnotation(OslcPropertyDefinition.class).value())) { %>
         <dt><a href="<c:out value="<%=method.getAnnotation(OslcPropertyDefinition.class).value()%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="satisfy"><c:out value="<%=method.getAnnotation(OslcName.class).value()%>"/></a></dt>
@@ -557,33 +555,31 @@
         
         </dd>
     </dl>
-</div>
 <%
 Map<QName, Object> extendedProperties = aResource.getExtendedProperties();
 if (!extendedProperties.isEmpty()) {
 %>
-    <div>
     <%
-    for (Map.Entry<QName, Object> entry : extendedProperties.entrySet()) 
+    for (Map.Entry<QName, Object> entry : extendedProperties.entrySet())
     {
         QName key = entry.getKey();
         Object value = entry.getValue();
         String extendedPropertyUri = key.getNamespaceURI() + key.getLocalPart();
     %>
-    <dl class="row">
+    <dl>
         <% if (isSafeHref(extendedPropertyUri)) { %>
-        <dt class="col-sm-2 text-end"><a href="<c:out value="<%=extendedPropertyUri%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="<c:out value="<%=key.getLocalPart()%>"/>"><c:out value="<%=key.getLocalPart()%>"/></a></dt>
+        <dt><a href="<c:out value="<%=extendedPropertyUri%>"/>" style="text-decoration-style: dashed;" target="_blank" rel="noopener noreferrer" title="<c:out value="<%=key.getLocalPart()%>"/>"><c:out value="<%=key.getLocalPart()%>"/></a></dt>
         <% } else { %>
-        <dt class="col-sm-2 text-end"><c:out value="<%=key.getLocalPart()%>"/></dt>
+        <dt><c:out value="<%=key.getLocalPart()%>"/></dt>
         <% } %>
-        <dd class="col-sm-9"><c:out value="<%= value %>"/></dd>
+        <dd><c:out value="<%= value %>"/></dd>
     </dl>
     <%
     }
     %>
-    </div>
 <%
 }
 %>
+</main>
 </body>
 </html>

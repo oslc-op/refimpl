@@ -30,263 +30,136 @@
   String creatorUri = (String) request.getAttribute("creatorUri");
 %>
 
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
     <title>ChangeNoticeDlgCr</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@anyblades/blades@3/css/blades.min.css">
     <script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.0" integrity="sha384-BvJpBiO8Kh31EqtJe5DRIeWrHWnCGkwytKs9NKFi86Hhw96dEqdEMzZDeK9iEGTc" crossorigin="anonymous"></script>
   </head>
-  <body style="padding: 10px;">
-    <div id="bugzilla-body">
-    <form id="Create" method="POST" action="<%= creatorUri %>" class="enter_bug_form"
+  <body>
+    <main class="container">
+    <form id="Create" method="POST" action="<%= creatorUri %>"
           hx-post="<%= creatorUri %>" hx-swap="none"
           hx-on::after:request="if (ctx.response.status === 201) window.parent.postMessage('oslc-response:' + ctx.text, '*')">
-        <table style="clear: both;">
-          <tr>
-            <td>
-            <label for="shortTitle">shortTitle: </LABEL>
-            <%
-            out.write("<input name=\"shortTitle\" type=\"text\" style=\"width: 400px\" id=\"shortTitle\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="description">description: </LABEL>
-            <%
-            out.write("<input name=\"description\" type=\"text\" style=\"width: 400px\" id=\"description\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="title">title: </LABEL>
-            <%
-            out.write("<input name=\"title\" type=\"text\" style=\"width: 400px\" id=\"title\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="identifier">identifier: </LABEL>
-            <%
-            out.write("<input name=\"identifier\" type=\"text\" style=\"width: 400px\" id=\"identifier\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="subject">subject: </LABEL>
-            <%
-            out.write("<input name=\"subject\" type=\"text\" style=\"width: 400px\" id=\"subject\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="creator">creator: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="contributor">contributor: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="created">created: </LABEL>
-            <%
-            out.write("<input name=\"created\" type=\"text\" style=\"width: 400px\" id=\"created\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="modified">modified: </LABEL>
-            <%
-            out.write("<input name=\"modified\" type=\"text\" style=\"width: 400px\" id=\"modified\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="serviceProvider">serviceProvider: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="instanceShape">instanceShape: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="discussedBy">discussedBy: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="closeDate">closeDate: </LABEL>
-            <%
-            out.write("<input name=\"closeDate\" type=\"text\" style=\"width: 400px\" id=\"closeDate\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="status">status: </LABEL>
-            <%
-            out.write("<input name=\"status\" type=\"text\" style=\"width: 400px\" id=\"status\" >");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="closed">closed: </LABEL>
-            <%
-            out.write("<input name=\"closed\" type=\"radio\" value=\"true\">True<input name=\"closed\" type=\"radio\" value=\"false\">False");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="inProgress">inProgress: </LABEL>
-            <%
-            out.write("<input name=\"inProgress\" type=\"radio\" value=\"true\">True<input name=\"inProgress\" type=\"radio\" value=\"false\">False");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="fixed">fixed: </LABEL>
-            <%
-            out.write("<input name=\"fixed\" type=\"radio\" value=\"true\">True<input name=\"fixed\" type=\"radio\" value=\"false\">False");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="approved">approved: </LABEL>
-            <%
-            out.write("<input name=\"approved\" type=\"radio\" value=\"true\">True<input name=\"approved\" type=\"radio\" value=\"false\">False");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="reviewed">reviewed: </LABEL>
-            <%
-            out.write("<input name=\"reviewed\" type=\"radio\" value=\"true\">True<input name=\"reviewed\" type=\"radio\" value=\"false\">False");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="verified">verified: </LABEL>
-            <%
-            out.write("<input name=\"verified\" type=\"radio\" value=\"true\">True<input name=\"verified\" type=\"radio\" value=\"false\">False");
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="relatedChangeRequest">relatedChangeRequest: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="affectsPlanItem">affectsPlanItem: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="affectedByDefect">affectedByDefect: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="tracksRequirement">tracksRequirement: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="implementsRequirement">implementsRequirement: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="affectsRequirement">affectsRequirement: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="tracksChangeSet">tracksChangeSet: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="parent">parent: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="priority">priority: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="state">state: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td>
-            <label for="authorizer">authorizer: </LABEL>
-            <%
-            %>
-            </td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>
-              <input type="submit" value="Submit">
-              <input type="reset">
-            </td>
-          </tr>
-        </table>
-        <div style="width: 500px;">
+        <label for="shortTitle">shortTitle: </LABEL>
+        <%
+        out.write("<input name=\"shortTitle\" type=\"text\" style=\"width: 400px\" id=\"shortTitle\" >");
+        %>
+        <label for="description">description: </LABEL>
+        <%
+        out.write("<input name=\"description\" type=\"text\" style=\"width: 400px\" id=\"description\" >");
+        %>
+        <label for="title">title: </LABEL>
+        <%
+        out.write("<input name=\"title\" type=\"text\" style=\"width: 400px\" id=\"title\" >");
+        %>
+        <label for="identifier">identifier: </LABEL>
+        <%
+        out.write("<input name=\"identifier\" type=\"text\" style=\"width: 400px\" id=\"identifier\" >");
+        %>
+        <label for="subject">subject: </LABEL>
+        <%
+        out.write("<input name=\"subject\" type=\"text\" style=\"width: 400px\" id=\"subject\" >");
+        %>
+        <label for="creator">creator: </LABEL>
+        <%
+        %>
+        <label for="contributor">contributor: </LABEL>
+        <%
+        %>
+        <label for="created">created: </LABEL>
+        <%
+        out.write("<input name=\"created\" type=\"text\" style=\"width: 400px\" id=\"created\" >");
+        %>
+        <label for="modified">modified: </LABEL>
+        <%
+        out.write("<input name=\"modified\" type=\"text\" style=\"width: 400px\" id=\"modified\" >");
+        %>
+        <label for="serviceProvider">serviceProvider: </LABEL>
+        <%
+        %>
+        <label for="instanceShape">instanceShape: </LABEL>
+        <%
+        %>
+        <label for="discussedBy">discussedBy: </LABEL>
+        <%
+        %>
+        <label for="closeDate">closeDate: </LABEL>
+        <%
+        out.write("<input name=\"closeDate\" type=\"text\" style=\"width: 400px\" id=\"closeDate\" >");
+        %>
+        <label for="status">status: </LABEL>
+        <%
+        out.write("<input name=\"status\" type=\"text\" style=\"width: 400px\" id=\"status\" >");
+        %>
+        <label for="closed">closed: </LABEL>
+        <%
+        out.write("<input name=\"closed\" type=\"radio\" value=\"true\">True<input name=\"closed\" type=\"radio\" value=\"false\">False");
+        %>
+        <label for="inProgress">inProgress: </LABEL>
+        <%
+        out.write("<input name=\"inProgress\" type=\"radio\" value=\"true\">True<input name=\"inProgress\" type=\"radio\" value=\"false\">False");
+        %>
+        <label for="fixed">fixed: </LABEL>
+        <%
+        out.write("<input name=\"fixed\" type=\"radio\" value=\"true\">True<input name=\"fixed\" type=\"radio\" value=\"false\">False");
+        %>
+        <label for="approved">approved: </LABEL>
+        <%
+        out.write("<input name=\"approved\" type=\"radio\" value=\"true\">True<input name=\"approved\" type=\"radio\" value=\"false\">False");
+        %>
+        <label for="reviewed">reviewed: </LABEL>
+        <%
+        out.write("<input name=\"reviewed\" type=\"radio\" value=\"true\">True<input name=\"reviewed\" type=\"radio\" value=\"false\">False");
+        %>
+        <label for="verified">verified: </LABEL>
+        <%
+        out.write("<input name=\"verified\" type=\"radio\" value=\"true\">True<input name=\"verified\" type=\"radio\" value=\"false\">False");
+        %>
+        <label for="relatedChangeRequest">relatedChangeRequest: </LABEL>
+        <%
+        %>
+        <label for="affectsPlanItem">affectsPlanItem: </LABEL>
+        <%
+        %>
+        <label for="affectedByDefect">affectedByDefect: </LABEL>
+        <%
+        %>
+        <label for="tracksRequirement">tracksRequirement: </LABEL>
+        <%
+        %>
+        <label for="implementsRequirement">implementsRequirement: </LABEL>
+        <%
+        %>
+        <label for="affectsRequirement">affectsRequirement: </LABEL>
+        <%
+        %>
+        <label for="tracksChangeSet">tracksChangeSet: </LABEL>
+        <%
+        %>
+        <label for="parent">parent: </LABEL>
+        <%
+        %>
+        <label for="priority">priority: </LABEL>
+        <%
+        %>
+        <label for="state">state: </LABEL>
+        <%
+        %>
+        <label for="authorizer">authorizer: </LABEL>
+        <%
+        %>
+        <div class="grid">
+          <div></div>
+          <div>
+            <input type="submit" value="Submit">
+            <input type="reset" class="secondary">
+          </div>
         </div>
       </form>
-
-      <div style="clear: both;"></div>
-    </div>
+    </main>
   </body>
 </html>

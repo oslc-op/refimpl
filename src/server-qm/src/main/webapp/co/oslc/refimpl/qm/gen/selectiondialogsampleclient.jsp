@@ -25,12 +25,12 @@
   selectionDialogUri += "#oslc-core-postMessage-1.0";
   String catalogUrl = UriBuilder.fromUri(OSLC4JUtils.getServletURI()).path("/catalog/singleton").build().toString();
 %>
-<html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Selection Dialog sample client</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@anyblades/blades@3/css/blades.min.css">
   <link href="<c:url value="/static/css/adaptor.css"/>" rel="stylesheet">
 
   <script src="<c:url value="/static/js/delegated-ui-helper.js"/>"></script>
@@ -38,56 +38,42 @@
 </head>
 <body>
 
-  <nav class="navbar navbar-expand-lg sticky-top navbar-light bg-light">
-    <div class="container">
-      <a class="navbar-brand" href="<c:url value="/"/>"><%= application.getServletContextName() %></a>
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link" href="<c:url value="<%= catalogUrl %>"/>">Service Provider Catalog</a></li>
-        <li class="nav-item"><a class="nav-link" href="<c:url value="/swagger-ui/index.jsp"/>">Swagger UI</a></li>
-      </ul>
-    </div>
+  <nav class="container">
+    <ul>
+      <li><a href="<c:url value="/"/>" class="contrast"><strong><%= application.getServletContextName() %></strong></a></li>
+    </ul>
+    <ul>
+      <li><a href="<c:url value="<%= catalogUrl %>"/>">Service Provider Catalog</a></li>
+      <li><a href="<c:url value="/swagger-ui/index.jsp"/>">Swagger UI</a></li>
+    </ul>
   </nav>
 
-<div class="container">
+<main class="container">
 
-  <div class="page-header">
+  <header>
     <h1>Selection Dialog sample client</h1>
     <p>Use this sample code (html, javascript) to build your own interactions with OSLC Delegated UIs.</p>
-  </div>
+  </header>
 
-  <div class="row">
-    <div class="col-md-6 col-md-offset-3">
-      <div class="panel panel-primary">
-        <div class="panel-heading">Selection Dialog iframe for:</div>
-        <div class="panel-footer">
-          <p><em style="word-wrap:break-word;"><%= selectionDialogUri %></em></p>
-        </div>
-        <div class="panel-body">
-          <iframe src="<%= selectionDialogUri %>" id="delegatedUI"></iframe>
-        </div>
-      </div>
+  <article>
+    <header>Selection Dialog iframe for:</header>
+    <p><em style="word-wrap:break-word;"><%= selectionDialogUri %></em></p>
+    <iframe src="<%= selectionDialogUri %>" id="delegatedUI"></iframe>
+  </article>
+
+  <article>
+    <header>Selection Dialog results</header>
+    <div id="results">
+        <ul></ul>
     </div>
-  </div>
+  </article>
 
-  <div class="row">
-    <div class="col-md-6 col-md-offset-3">
-      <div class="panel panel-success">
-        <div class="panel-heading">Selection Dialog results</div>
-        <div class="panel-body" id="results">
-            <ul></ul>
-        </div>
-      </div>
-    </div>
-  </div>
+</main>
 
-</div>
-
-<footer class="footer">
-  <div class="container">
-    <p class="text-muted">
-      OSLC Adaptor was generated using <a href="http://eclipse.org/lyo">Eclipse Lyo</a>.
-    </p>
-  </div>
+<footer>
+  <small>
+    OSLC Adaptor was generated using <a href="http://eclipse.org/lyo">Eclipse Lyo</a>.
+  </small>
 </footer>
 
 <script type="text/javascript">
