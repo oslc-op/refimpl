@@ -87,6 +87,8 @@ function setupUiPreviewOnPopover(oslcLinkElements) {
 
   // Close any open UI-preview popover when the cursor enters an iframe directly,
   // because the parent page stops receiving mouse events once inside an iframe.
+  // Iframes inside the popover itself are excluded — hovering the preview content
+  // must not dismiss the popover.
   if (!window.__uiPreviewIframeDismissBound) {
     window.__uiPreviewIframeDismissBound = true;
     document.addEventListener('mouseover', (e) => {
