@@ -1,7 +1,14 @@
 # Contributing — OSLC 2020 Reference Implementation
 
-Thanks for contributing! Please make sure to use latest SNAPSHOT versions of Lyo and 
-Lyo Designer during development and testing of this repo.
+Thanks for contributing! Normal development and testing of this repo use the tagged
+Lyo release 7.0.0.Beta5, pinned via `version.lyo` in the Maven POMs and `lyoVersion`
+in `model/toolchain.xml`. Do not switch these to SNAPSHOT versions.
+
+To test against Lyo HEAD instead (a SNAPSHOT build from a chosen Lyo branch or fork),
+use the manual "Acceptance test (Lyo HEAD)" workflow
+(`.github/workflows/maven-acceptance-manual.yml`, run via `workflow_dispatch`). It
+builds the selected Lyo branch locally and overrides `-Dversion.lyo` with the detected
+Lyo version, so the tagged default above stays untouched.
 
 ## Before you submit
 
