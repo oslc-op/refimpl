@@ -103,5 +103,6 @@ jobs:
           mvn -B install --file src/pom.xml
           mvn -B verify --file src/server-am/pom.xml
           mvn -B verify --file src/server-cm/pom.xml
+          mvn -B clean package --file src/server-cm/pom.xml -Pembedded-jetty
           mvn -B verify --file src/server-qm/pom.xml
           mvn -B verify --file src/server-rm/pom.xml
