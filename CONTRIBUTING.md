@@ -1,7 +1,7 @@
 # Contributing — OSLC 2020 Reference Implementation
 
 Thanks for contributing! Normal development and testing of this repo use the tagged
-Lyo release 7.0.0.Beta5, pinned via `version.lyo` in the Maven POMs and `lyoVersion`
+Lyo release, pinned via `version.lyo` in the Maven POMs and `lyoVersion`
 in `model/toolchain.xml`. Do not switch these to SNAPSHOT versions.
 
 To test against Lyo HEAD instead (a SNAPSHOT build from a chosen Lyo branch or fork),
